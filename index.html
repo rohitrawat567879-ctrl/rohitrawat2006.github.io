@@ -1,0 +1,399 @@
+
+<!-- =======================
+ FILE: index.html
+ Ultra‑Premium AI Portfolio
+======================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beginner Web Developer | AI Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+/* ================= GLOBAL RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#050b14;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ================= PARTICLE CANVAS ================= */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:70px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+nav ul{display:flex;gap:40px;list-style:none}
+nav a{
+  color:#00f5ff;
+  text-decoration:none;
+  font-weight:500;
+  letter-spacing:1px;
+  transition:.3s
+}
+nav a:hover{text-shadow:0 0 15px #00f5ff;color:#fff}
+
+/* ================= SECTIONS ================= */
+section{
+  min-height:100vh;
+  padding:110px 10% 80px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center
+}
+section h2{
+  font-family:sans-serif;
+  font-size:2.4rem;
+  margin-bottom:40px;
+  background:linear-gradient(90deg,#00f5ff,#00ff9d);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent
+}
+
+/* ================= HERO ================= */
+.hero img{
+  border-radius:25%;
+  border:4px solid #00f5ff;
+  box-shadow:0 0 40px #00f5ff;
+  animation:pulse 3s infinite;
+  margin-bottom:25px
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 25px #00f5ff}
+  50%{box-shadow:0 0 70px #00ff9d}
+  100%{box-shadow:0 0 25px #00f5ff}
+}
+.hero h1{
+  font-family:sans-serif;
+  font-size:3rem
+}
+.hero p{max-width:720px;opacity:.85;margin-top:20px}
+
+/* ================= ABOUT ================= */
+.about-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  width:100%
+}
+.about-card{
+  background:rgba(255,255,255,.05);
+  padding:30px;
+  border-radius:18px;
+  backdrop-filter:blur(15px);
+  transition:.4s
+}
+.about-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 0 40px rgba(0,245,255,.4)
+}
+.about-card i{font-size:2rem;color:#00f5ff;margin-bottom:15px}
+
+/* ================= SKILLS ================= */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;width:100%
+}
+.skill{
+  background:rgba(0,0,0,.55);
+  padding:35px 30px;
+  border-radius:20px;
+  border:1px solid rgba(0,245,255,.25);
+  transition:.4s
+}
+.skill:hover{transform:scale(1.06);box-shadow:0 0 45px #00f5ff}
+.skill i{font-size:2.5rem;color:#00f5ff}
+.skill h3{margin:15px 0}
+.progress{
+  height:12px;background:#111;border-radius:20px;overflow:hidden
+}
+.progress span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,#00f5ff,#00ff9d);
+  animation:load 3s forwards
+}
+@keyframes load{to{width:var(--level)}}
+
+/* ================= PROJECTS ================= */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;width:100%
+}
+.project{
+  background:rgba(255,255,255,.05);
+  border-radius:20px;padding:30px;
+  transition:.4s
+}
+.project:hover{transform:translateY(-10px);box-shadow:0 0 40px #00f5ff}
+.project a{
+  display:inline-block;margin-top:20px;
+  color:#00f5ff;text-decoration:none;font-weight:600
+}
+
+/* ================= CONTACT ================= */
+.contact-section {
+  text-align: center;
+  padding: 80px 20px;
+  color: #e5faff;
+}
+
+.contact-title {
+  font-size: 42px;
+  color: #00f7ff;
+  margin-bottom: 10px;
+}
+
+.contact-info {
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.ai-contact-card {
+  width: 360px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(15, 25, 35, 0.9);
+  box-shadow: 0 0 40px rgba(0, 247, 255, 0.25);
+  backdrop-filter: blur(12px);
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.ai-field {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.ai-field input,
+.ai-field textarea {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid #00f7ff;
+  border-radius: 8px;
+  color: #fff;
+  outline: none;
+  font-size: 14px;
+}
+
+.ai-field label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #7defff;
+  font-size: 13px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: 0.3s ease;
+}
+
+.ai-field input:focus + label,
+.ai-field input:valid + label,
+.ai-field textarea:focus + label,
+.ai-field textarea:valid + label {
+  top: -8px;
+  background: #0b1620;
+  padding: 0 6px;
+  font-size: 11px;
+  color: #00f7ff;
+}
+
+.ai-field input:focus,
+.ai-field textarea:focus {
+  box-shadow: 0 0 12px rgba(0, 247, 255, 0.8);
+}
+
+.ai-checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: #bffcff;
+}
+
+.ai-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #00f7ff, #00bcd4);
+  border: none;
+  border-radius: 30px;
+  color: #001014;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 20px rgba(0, 247, 255, 0.6);
+}
+
+.ai-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(0, 247, 255, 1);
+}
+
+
+/* ================= FOOTER ================= */
+footer{padding:30px;text-align:center;opacity:.7}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  nav ul{gap:20px}
+  .hero h1{font-size:2.2rem}
+}
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <img src="image 2.jpg" alt="Profile">
+  <h1>Rohit Rawat</h1>
+  <p>I build modern, responsive and user‑friendly websites using HTML, CSS and JavaScript with clean code and creative design.</p>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about-cards">
+    <div class="about-card"><i class="fas fa-code"></i><p>I am a passionate beginner web developer learning modern front‑end technologies.</p></div>
+    <div class="about-card"><i class="fas fa-laptop"></i><p>I enjoy turning ideas into real, functional and responsive websites.</p></div>
+    <div class="about-card"><i class="fas fa-rocket"></i><p>I focus on clean code, good UI/UX and continuous improvement.</p></div>
+    <div class="about-card"><i class="fas fa-brain"></i><p>I am constantly learning new techniques and best practices.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><i class="fab fa-html5"></i><h3>HTML</h3><div class="progress"><span style="--level:95%"></span></div></div>
+    <div class="skill"><i class="fab fa-css3-alt"></i><h3>CSS</h3><div class="progress"><span style="--level:90%"></span></div></div>
+    <div class="skill"><i class="fab fa-js"></i><h3>JavaScript</h3><div class="progress"><span style="--level:85%"></span></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project"><h3>Sports Academy Website</h3><p>Modern responsive personal portfolio website.</p><a href="project1.html" target="_blank">View Project</a></div>
+    <div class="project"><h3>Tic Tac Game</h3><p>Interactive game built using pure JavaScript.</p><a href="project2.html" target="_blank">View Project</a></div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+  <h2 class="contact-title">Contact</h2>
+  <p class="contact-info">
+    Email: rohitrawat567879@email.com | Phone: 7082550397
+  </p>
+
+  <div class="ai-contact-card">
+    <form class="ai-contact-form">
+
+      <div class="ai-field">
+        <input type="text" required>
+        <label>Full Name</label>
+      </div>
+
+      <div class="ai-field">
+        <input type="email" required>
+        <label>Email Address</label>
+      </div>
+
+      <div class="ai-field">
+        <input type="tel" required>
+        <label>Mobile Number</label>
+      </div>
+
+      <div class="ai-field">
+        <input type="text" required>
+        <label>Institute / Organization Name</label>
+      </div>
+
+      <div class="ai-field">
+        <input type="text" required>
+        <label>Subject / Purpose</label>
+      </div>
+
+      <div class="ai-field ai-textarea">
+        <textarea rows="4" required></textarea>
+        <label>Write your message here...</label>
+      </div>
+
+      <div class="ai-checkbox">
+        <input type="checkbox" required>
+        <span>I agree to be contacted back</span>
+      </div>
+
+      <button type="submit" class="ai-btn">
+        Send Message
+      </button>
+
+    </form>
+  </div>
+</section>
+
+
+
+
+
+<footer>© 2026 Beginner Web Developer Portfolio</footer>
+
+<script>
+/* PARTICLES */
+const c=document.getElementById('bg'),x=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+let p=[];for(let i=0;i<120;i++)p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,dx:.4,dy:.4});
+(function a(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#00f5ff';p.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.r,0,Math.PI*2);x.fill();o.x+=o.dx;o.y+=o.dy;if(o.x>c.width)o.x=0;if(o.y>c.height)o.y=0});requestAnimationFrame(a)})();
+
+
+
+ 
+
+
+</script>
+
+
+</body>
+</html>

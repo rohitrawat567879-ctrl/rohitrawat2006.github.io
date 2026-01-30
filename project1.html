@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Indian Sports Academy - AI-Powered Athletic Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.7), rgba(30, 60, 114, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><circle cx="300" cy="200" r="100" fill="%232a5298" opacity="0.3"/><circle cx="900" cy="400" r="150" fill="%234a90e2" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1e3c72;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #1e3c72;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-content img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #1e3c72;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Programs Section */
+        .programs {
+            background: white;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .program-info {
+            padding: 25px;
+        }
+
+        .program-info h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+
+        .program-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .program-badge {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 5px 5px 5px 0;
+        }
+
+        /* AI Features Section */
+        .ai-features {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .ai-features .section-title {
+            color: white;
+        }
+
+        .ai-features .section-title::after {
+            background: #ffd700;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .ai-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: 0.3s;
+        }
+
+        .ai-card:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #ffd700;
+            transform: translateY(-5px);
+        }
+
+        .ai-card h4 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .ai-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* Coaches Section */
+        .coaches {
+            background: #f8f9fa;
+        }
+
+        .coaches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .coach-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .coach-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .coach-info {
+            padding: 25px;
+        }
+
+        .coach-info h4 {
+            font-size: 22px;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .coach-position {
+            color: #2a5298;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .coach-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 60, 114, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #f8f9fa;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #ffd700;
+        }
+
+        .testimonial-stars {
+            color: #ffd700;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-text {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .testimonial-position {
+            color: #2a5298;
+            font-size: 14px;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 5px rgba(42, 82, 152, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .contact-item p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 400px;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                
+                
+                🏆Elite Indian Sports Academy
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#ai-features">AI Features</a></li>
+                    <li><a href="#coaches">Coaches</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Excellence in Sports Training</h1>
+            <p>AI-Powered Coaching for Champions</p>
+            <button class="btn">Join Now</button>
+            <button class="btn" style="background: white; color: #1e3c72;">Learn More</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title">About Our Academy</div>
+        <div class="about-content">
+            <img src="image 9.png"><rect fill='%232a5298' width='400' height='400'/><circle cx='200' cy='150' r='60' fill='%23ffd700'/><ellipse cx='200' cy='280' rx='80' ry='100' fill='%236c8fbf'/></svg>
+            <div class="about-text">
+                <h3>Building Champions Since 2010</h3>
+                <p>Elite Indian Sports Academy is India's leading sports training institute, dedicated to developing world-class athletes. With state-of-the-art facilities and internationally certified coaches, we provide comprehensive training across multiple sports disciplines.</p>
+                <p>Our unique approach combines traditional coaching methodologies with cutting-edge AI technology to create personalized training programs for each athlete. We focus not only on physical development but also on mental conditioning, nutrition, and overall well-being.</p>
+                <p>We have produced numerous national and international champions in cricket, badminton, tennis, basketball, swimming, and athletics. Our alumni have represented India in multiple Olympic Games and World Championships.</p>
+                <p><strong>Vision:</strong> To be the world's leading sports academy producing globally competitive athletes.</p>
+                <p><strong>Mission:</strong> To nurture sporting talent through holistic development and technological innovation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="section-title">Our Training Programs</div>
+        <div class="programs-grid">
+            <div class="program-card">
+                <img src="image 10.png"><rect fill='%234a90e2' width='300' height='250'/><circle cx='150' cy='125' r='50' fill='%23ffd700'/></svg>
+                <div class="program-info">
+                    <h4>🏏 Cricket Academy</h4>
+                    <p>Specialized training in batting, bowling, and fielding with international coaches.</p>
+                    <span class="program-badge">Age: 8-25</span>
+                    <span class="program-badge">Beginner-Advanced</span>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="image 11.png"><rect fill='%2367b26f' width='300' height='250'/><ellipse cx='150' cy='125' rx='40' ry='50' fill='%23ffd700'/></svg>
+                <div class="program-info">
+                    <h4>🏸 Badminton Academy</h4>
+                    <p>Comprehensive badminton training with focus on technique and competitive strategies.</p>
+                    <span class="program-badge">Age: 6-30</span>
+                    <span class="program-badge">All Levels</span>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="image 12.png"><rect fill='%23f39c12' width='300' height='250'/><circle cx='150' cy='125' r='40' fill='%23fff'/></svg>
+                <div class="program-info">
+                    <h4>🎾 Tennis Academy</h4>
+                    <p>Professional tennis training from grass courts to competitive tournaments.</p>
+                    <span class="program-badge">Age: 7-28</span>
+                    <span class="program-badge">Beginner-Professional</span>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="image 13.png"><rect fill='%23e74c3c' width='300' height='250'/><polygon points='150,75 180,150 120,150' fill='%23ffd700'/></svg>
+                <div class="program-info">
+                    <h4>🏀 Basketball Academy</h4>
+                    <p>Advanced basketball training with emphasis on teamwork and individual skills.</p>
+                    <span class="program-badge">Age: 10-30</span>
+                    <span class="program-badge">All Levels</span>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="image 14.png"><rect fill='%233498db' width='300' height='250'/><ellipse cx='150' cy='125' rx='50' ry='40' fill='%23ffd700'/></svg>
+                <div class="program-info">
+                    <h4>🏊 Swimming Academy</h4>
+                    <p>Olympic-standard swimming programs with certified instructors.</p>
+                    <span class="program-badge">Age: 4-25</span>
+                    <span class="program-badge">Beginner-Elite</span>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="image 15.png"><rect fill='%239b59b6' width='300' height='250'/><rect x='100' y='100' width='100' height='100' fill='%23ffd700'/></svg>
+                <div class="program-info">
+                    <h4>🏃 Athletics Program</h4>
+                    <p>Track and field training covering sprints, jumps, throws, and endurance.</p>
+                    <span class="program-badge">Age: 8-32</span>
+                    <span class="program-badge">All Levels</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section class="ai-features" id="ai-features">
+        <div class="section-title">AI-Powered Training Technology</div>
+        <div class="ai-grid">
+            <div class="ai-card">
+                <div class="ai-icon">🤖</div>
+                <h4>Performance Analysis</h4>
+                <p>Real-time biomechanical analysis using computer vision and machine learning to identify performance gaps and optimize technique.</p>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-icon">📊</div>
+                <h4>Personalized Training Plans</h4>
+                <p>AI generates customized training schedules based on individual athlete data, fitness level, and goals.</p>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-icon">❤️</div>
+                <h4>Health Monitoring</h4>
+                <p>Wearable device integration for tracking heart rate, sleep patterns, and recovery metrics.</p>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-icon">🧠</div>
+                <h4>Mental Training</h4>
+                <p>AI-assisted mental conditioning programs including visualization and psychological resilience building.</p>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-icon">🎯</div>
+                <h4>Injury Prevention</h4>
+                <p>Predictive analytics to identify injury risks and recommend preventive interventions.</p>
+            </div>
+
+            <div class="ai-card">
+                <div class="ai-icon">🏆</div>
+                <h4>Performance Prediction</h4>
+                <p>AI models predict future performance based on training data and historical records.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Active Athletes</p>
+            </div>
+            <div class="stat-item">
+                <h3>150+</h3>
+                <p>National Champions</p>
+            </div>
+            <div class="stat-item">
+                <h3>45</h3>
+                <p>International Medalists</p>
+            </div>
+            <div class="stat-item">
+                <h3>25+</h3>
+                <p>Certified Coaches</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coaches Section -->
+    <section class="coaches" id="coaches">
+        <div class="section-title">Our Expert Coaches</div>
+        <div class="coaches-grid">
+            <div class="coach-card">
+                <img src="image 5.png"><rect fill='%232a5298' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Rajesh Kumar</h4>
+                    <div class="coach-position">Cricket Head Coach</div>
+                    <p>Former Indian cricketer with 20+ years of coaching experience. Trained multiple national team players.</p>
+                </div>
+            </div>
+
+            <div class="coach-card">
+                <img src="image 6.png"><rect fill='%2367b26f' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Priya Sharma</h4>
+                    <div class="coach-position">Badminton Coach</div>
+                    <p>Commonwealth Games medalist. Specializes in footwork and tactical training.</p>
+                </div>
+            </div>
+
+            <div class="coach-card">
+                <img src="image 7.png"><rect fill='%23f39c12' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Michael Johnson</h4>
+                    <div class="coach-position">Tennis Coach</div>
+                    <p>International tennis professional from Australia. Expert in competitive strategies.</p>
+                </div>
+            </div>
+
+            <div class="coach-card">
+                <img src="image 4.png"><rect fill='%23e74c3c' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Vikram Patel</h4>
+                    <div class="coach-position">Basketball Coach</div>
+                    <p>Trained national basketball team. Specialist in player development.</p>
+                </div>
+            </div>
+
+            <div class="coach-card">
+                <img src="image 24.webp"><rect fill='%233498db' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Anjali Gupta</h4>
+                    <div class="coach-position">Swimming Coach</div>
+                    <p>Olympic swimming trainer from USA. Certified in multiple swimming styles.</p>
+                </div>
+            </div>
+              <div class="coach-card">
+                <img src="image 3.png"><rect fill='%233498db' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Rahul Mehta</h4>
+                    <div class="coach-position">Kabbadi Coach</div>
+                    <p>Olympic kabbadi trainer from India. Certified in multiple kabbadi styles.</p>
+                </div>
+            </div>
+             <div class="coach-card">
+                <img src="image 25.webp"><rect fill='%23f39c12' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Neel Bhardwaj</h4>
+                    <div class="coach-position">Hockey Coach</div>
+                    <p>International hockey professional from Canada. Expert in competitive strategies.</p>
+                </div>
+            </div>
+
+            <div class="coach-card">
+                <img src="image 8.png"><rect fill='%239b59b6' width='200' height='300'/><circle cx='100' cy='80' r='30' fill='%23ffd700'/><rect x='70' y='120' width='60' height='80' fill='%238b6f47'/></svg>
+                <div class="coach-info">
+                    <h4>Arjun Singh</h4>
+                    <div class="coach-position">Athletics Coach</div>
+                    <p>Former Olympic sprinter. Specializes in track and field training programs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-title">Academy Gallery</div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="image 16.png"><rect fill='%234a90e2' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Cricket Training</text></svg>
+                <div class="gallery-overlay">Cricket Training Ground</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 17.jpg"><rect fill='%2367b26f' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Badminton Court</text></svg>" alt="Badminton Court">
+                <div class="gallery-overlay">Badminton Court</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 18.jpg"><rect fill='%23f39c12' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Tennis Courts</text></svg>" alt="Tennis Courts">
+                <div class="gallery-overlay">Professional Tennis Courts</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 19.jpg"><rect fill='%233498db' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Olympic Pool</text></svg>" alt="Olympic Pool">
+                <div class="gallery-overlay">Olympic-Size Swimming Pool</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 20.jpg"><rect fill='%23e74c3c' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Gym & Fitness</text></svg>" alt="Gym">
+                <div class="gallery-overlay">State-of-the-Art Gym</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 21.jpg"><rect fill='%239b59b6' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Training Session</text></svg>" alt="Training">
+                <div class="gallery-overlay">Intensive Training Session</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 22.jpg"><rect fill='%231abc9c' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Championship Victory</text></svg>" alt="Victory">
+                <div class="gallery-overlay">Championship Victory Celebration</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="image 23.jpg"><rect fill='%2334495e' width='300' height='250'/><text x='150' y='125' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>Academy Events</text></svg>" alt="Events">
+                <div class="gallery-overlay">Academy Events & Tournaments</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-title">What Our Athletes Say</div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-text">"Elite Indian Sports Academy transformed my cricket game. The AI-powered analysis and personalized coaching helped me improve my batting average significantly. The facilities are world-class!"</div>
+                <div class="testimonial-author">Rohit Sharma</div>
+                <div class="testimonial-position">National Cricket Team Player</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-text">"The coaching here is exceptional. Coach Priya's badminton training improved my footwork and tactical awareness immensely. I won the state championship after training for just 6 months."</div>
+                <div class="testimonial-author">Saina Kumari</div>
+                <div class="testimonial-position">State Level Badminton Champion</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-text">"As a tennis player, I was looking for professional guidance. Elite Academy provided exactly what I needed - expert coaching, training partners of my level, and cutting-edge technology to track my progress."</div>
+                <div class="testimonial-author">Aaryan Patel</div>
+                <div class="testimonial-position">National Tennis Ranking #5</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-text">"The swimming program is incredible! The coaches are internationally certified, and the Olympic-size pool is perfect for competitive training. I've improved my timing and speed dramatically."</div>
+                <div class="testimonial-author">Divya Sharma</div>
+                <div class="testimonial-position">State Swimming Champion</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-text">"I never thought AI and sports would go together, but Elite Academy proved me wrong. The performance analysis tools helped me understand my strengths and weaknesses better than any coach before."</div>
+                <div class="testimonial-author">Aditya Singh</div>
+                <div class="testimonial-position">Basketball Team Captain</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <div class="testimonial-text">"The atmosphere here is motivating. Seeing talented athletes from different sports training makes you push yourself harder. Highly recommended for anyone serious about their sports career!"</div>
+                <div class="testimonial-author">Kavya Iyer</div>
+                <div class="testimonial-position">Junior National Athletic Champion</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">Get In Touch</div>
+        <div class="contact-content">
+            <div class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="tel" placeholder="Your Phone Number" required>
+                <input type="text" placeholder="Select Program" required>
+                <textarea rows="5" placeholder="Tell us about your sports background and goals..."></textarea>
+                <button class="btn">Send Inquiry</button>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📍 Location</h4>
+                    <p>Elite Indian Sports Academy<br>Sector 15, Sports Complex<br>Haryana, India 121009<br>Near Delhi-Gurugram Highway</p>
+                </div>
+
+                <div class="contact-item">
+                    <h4>📞 Contact Information</h4>
+                    <p><strong>Phone:</strong> +91-124-4567890<br><strong>Mobile:</strong> +91-98765-43210<br><strong>Emergency:</strong> +91-99999-88888</p>
+                </div>
+
+                <div class="contact-item">
+                    <h4>📧 Email Address</h4>
+                    <p><strong>General:</strong> info@eliteindianacademy.com<br><strong>Admissions:</strong> admissions@eliteindianacademy.com<br><strong>Support:</strong> support@eliteindianacademy.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <h4>🕒 Working Hours</h4>
+                    <p><strong>Monday - Friday:</strong> 6:00 AM - 10:00 PM<br><strong>Saturday:</strong> 6:00 AM - 6:00 PM<br><strong>Sunday:</strong> 8:00 AM - 4:00 PM<br><strong>Holidays:</strong> 9:00 AM - 2:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Elite Indian Sports Academy</h3>
+            <p>Developing Champions with Technology & Dedication</p>
+            
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#programs">Programs</a>
+                <a href="#coaches">Coaches</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+            <p>&copy; 2024 Elite Indian Sports Academy. All rights reserved. | AI-Powered Athletic Excellence</p>
+            <p>Follow us on: 
+                <a href="#" style="color: #ffd700; margin: 0 5px;">Facebook</a> | 
+                <a href="#" style="color: #ffd700; margin: 0 5px;">Instagram</a> | 
+                <a href="#" style="color: #ffd700; margin: 0 5px;">Twitter</a> | 
+                <a href="#" style="color: #ffd700; margin: 0 5px;">YouTube</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.program-card, .coach-card, .testimonial-card, .ai-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Button Click Handler
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const text = this.textContent;
+                if (text.includes('Join')) {
+                    alert('Welcome! Please fill out the contact form below to join our academy.');
+                    document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+                } else if (text.includes('Send')) {
+                    alert('Thank you for your interest! We will contact you within 24 hours.');
+                    document.querySelectorAll('.contact-form input, .contact-form textarea').forEach(field => {
+                        field.value = '';
+                    });
+                }
+            });
+        });
+
+        // Counter Animation for Stats
+        const stats = document.querySelectorAll('.stat-item h3');
+        const counters = [500, 150, 45, 25];
+        const speed = 50;
+
+        const runCounter = (counter, targetNumber) => {
+            let currentNumber = 0;
+            const increment = targetNumber / speed;
+
+            const timer = setInterval(() => {
+                currentNumber += increment;
+                if (currentNumber >= targetNumber) {
+                    counter.textContent = targetNumber + (counter.textContent.includes('+') ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    counter.textContent = Math.floor(currentNumber) + (counter.textContent.includes('+') ? '+' : '');
+                }
+            }, 30);
+        };
+
+        // Trigger counter animation when stats section is visible
+        const statsSection = document.querySelector('.stats');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    stats.forEach((stat, index) => {
+                        runCounter(stat, counters[index]);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+        statsObserver.observe(statsSection);
+    </script>
+</body>
+</html>
